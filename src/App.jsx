@@ -160,12 +160,12 @@ function Welcome({ onSelect, history, variant }) {
 // ───────────────────────── Cards ─────────────────────────
 
 // A physical-looking card. "up" cards are the same card turned 180°.
-function PhysCard({ type, compact, onFlip, onRemove }) {
+function PhysCard({ type, compact, active, onFlip, onRemove }) {
   const c = CARD[type];
   const isFull = useContext(VariantCtx) === "full";
   const dirText = c.dir === "up" ? "טאק · כף" : c.dir === "down" ? "בום · שולחן" : "שתק";
   return (
-    <div className={`phys ${compact ? "phys-compact" : ""}`}>
+    <div className={`phys ${compact ? "phys-compact" : ""} ${active ? "is-active" : ""}`}>
       <div className="phys-strip" style={{ background: c.color }}>
         {dirText}
       </div>
@@ -280,6 +280,19 @@ function Play({ mode, initialLevel, initialBpm, onExit }) {
     playBar(
       bar,
       (i, phase) => setTick({ i, phase }),
+      () => {
+        setPlaying(false);
+        setTick(null);
+      },
+    );
+  }
+
+  function listen() {
+    if (playing || answer.length === 0) return;
+    setPlaying(true);
+    playBar(
+      answer,
+      (i, phase) => setTick({ i, phase, mine: true }),
       () => {
         setPlaying(false);
         setTick(null);
@@ -449,13 +462,13 @@ function Play({ mode, initialLevel, initialBpm, onExit }) {
           {(mode === "practice" ? reveal : result !== null) ? (
             <div className="target-row" dir="ltr">
               {bar.map((t, i) => (
-                <TargetSlot key={i} type={t} active={tick?.i === i && tick.phase === "pat"} />
+                <TargetSlot key={i} type={t} active={!tick?.mine && tick?.i === i && tick.phase === "pat"} />
               ))}
             </div>
           ) : (
             <div className="target-row" dir="ltr">
               {[0, 1, 2, 3].map((i) => (
-                <HiddenSlot key={i} n={i + 1} active={tick?.i === i && tick.phase === "pat"} />
+                <HiddenSlot key={i} n={i + 1} active={!tick?.mine && tick?.i === i && tick.phase === "pat"} />
               ))}
             </div>
           )}
@@ -471,7 +484,7 @@ function Play({ mode, initialLevel, initialBpm, onExit }) {
           <div className="transport">
             <button className="play-btn" onClick={play} disabled={playing}>
               <Icon name="play" size={18} />
-              {playing ? (tick?.phase === "count" ? "ספירה…" : "מנגנים…") : "נגנו מקצב"}
+              {playing && !tick?.mine ? (tick?.phase === "count" ? "ספירה…" : "מנגנים…") : "נגנו מקצב"}
             </button>
             <div className="sliders">
               <label className="slider">
@@ -497,7 +510,7 @@ function Play({ mode, initialLevel, initialBpm, onExit }) {
           <div className="answer-row" dir="ltr">
             {[0, 1, 2, 3].map((i) =>
               answer[i] ? (
-                <PhysCard key={i} type={answer[i]} compact onFlip={result === null ? () => flipAt(i) : null} />
+                <PhysCard key={i} type={answer[i]} compact active={tick?.mine && tick.phase === "pat" && tick.i === i} onFlip={result === null ? () => flipAt(i) : null} />
               ) : (
                 <div key={i} className="empty-slot">{i + 1}</div>
               ),
@@ -514,6 +527,10 @@ function Play({ mode, initialLevel, initialBpm, onExit }) {
             <div className="action-row">
               <button className="undo-btn" onClick={() => setAnswer((a) => a.slice(0, -1))} disabled={answer.length === 0} aria-label="מחיקת קלף אחרון">
                 <Icon name="undo" size={18} />
+              </button>
+              <button className="listen-btn" onClick={listen} disabled={playing || answer.length === 0} aria-label="האזינו לתיבה שבניתם">
+                <Icon name="play" size={16} />
+                {playing && tick?.mine ? (tick.phase === "count" ? "ספירה…" : "מנגנים…") : "האזינו"}
               </button>
               <button className="check-btn" onClick={check} disabled={!canCheck}>
                 {canCheck ? "בדקו" : `${answer.length} מתוך 4 קלפים`}
