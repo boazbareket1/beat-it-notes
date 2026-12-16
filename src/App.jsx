@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { cardSvg } from "./notation.js";
 import { playBar, playOnce, playSequence, setBpm, setVol, stop } from "./audio.js";
-import { BAR_LENGTH, CARD, FLIP, FULL_LEVELS, LEVELS, describeBar, randomBar, sameBar } from "./patterns.js";
+import { BAR_LENGTH, CARD, FLIP, FULL_LEVELS, LEVELS, buildDeck, describeBar, sameBar } from "./patterns.js";
 import { loadHistory, recommend, saveSession } from "./store.js";
 
 const VariantCtx = createContext("classic");
@@ -20,7 +20,7 @@ const GYM_SESSION = 10;
 const WIN_BARS = 10;
 const LAB_MAX = 16;
 
-const newDeck = (level, levels) => Array.from({ length: DECK_SIZE }, () => randomBar(level, levels));
+const newDeck = (level, levels, last = null) => buildDeck(level, levels, DECK_SIZE, last);
 
 const HIT_N = { quarter: 1, eighths: 2, triplet: 3, sixteenths: 4 };
 
@@ -301,7 +301,7 @@ function Play({ mode, initialLevel, initialBpm, onExit }) {
 
   function advance() {
     if (idx + 1 >= deck.length) {
-      setDeck(newDeck(level, LV));
+      setDeck(newDeck(level, LV, bar));
       setIdx(0);
     } else {
       setIdx(idx + 1);

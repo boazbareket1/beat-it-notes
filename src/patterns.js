@@ -70,6 +70,27 @@ export function randomBar(level, levels = LEVELS) {
   return bar;
 }
 
+// Every distinct bar the level's cards can make (an all-rest bar is left out).
+function allBars(pool) {
+  let bars = [[]];
+  for (let i = 0; i < BAR_LENGTH; i++) bars = bars.flatMap((b) => pool.map((t) => [...b, t]));
+  return bars.filter((b) => !b.every((t) => t === "rest"));
+}
+
+// A deck with no bar repeated. When the level has fewer distinct bars than
+// the deck size, every bar appears once before any comes back. The first bar
+// of a new deck is never the last bar of the previous one.
+export function buildDeck(level, levels = LEVELS, size = 20, last = null) {
+  const all = allBars(levels[level - 1].types);
+  for (let i = all.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [all[i], all[j]] = [all[j], all[i]];
+  }
+  const deck = all.slice(0, Math.min(size, all.length));
+  if (last && deck.length > 1 && sameBar(deck[0], last)) deck.push(deck.shift());
+  return deck;
+}
+
 export function sameBar(a, b) {
   return a.length === b.length && a.every((t, i) => t === b[i]);
 }
