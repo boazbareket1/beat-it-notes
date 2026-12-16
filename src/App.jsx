@@ -157,6 +157,41 @@ function Welcome({ onSelect, history, variant }) {
   );
 }
 
+// Little firework bursts behind the green tick on a correct answer.
+const FW_COLORS = ["#f5b700", "#ff5d8f", "#22b573", "#4cc9f0", "#9b5de5", "#ff8c42"];
+const FW_BURSTS = [
+  { x: 18, y: 30, d: 0 },
+  { x: 82, y: 26, d: 0.25 },
+  { x: 50, y: 14, d: 0.5 },
+  { x: 30, y: 62, d: 0.8 },
+  { x: 72, y: 60, d: 1.05 },
+];
+function Fireworks() {
+  return (
+    <div className="fw" aria-hidden="true">
+      {FW_BURSTS.map((b, bi) => (
+        <div key={bi} className="fw-burst" style={{ left: `${b.x}%`, top: `${b.y}%` }}>
+          {Array.from({ length: 14 }, (_, i) => {
+            const a = (i / 14) * Math.PI * 2;
+            const r = 48 + (i % 3) * 14;
+            return (
+              <span
+                key={i}
+                style={{
+                  "--dx": `${Math.cos(a) * r}px`,
+                  "--dy": `${Math.sin(a) * r}px`,
+                  "--c": FW_COLORS[(i + bi) % FW_COLORS.length],
+                  animationDelay: `${b.d}s`,
+                }}
+              />
+            );
+          })}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 // ───────────────────────── Cards ─────────────────────────
 
 // A physical-looking card. "up" cards are the same card turned 180°.
@@ -540,9 +575,19 @@ function Play({ mode, initialLevel, initialBpm, onExit }) {
 
           {result !== null && (
             <div className={`result ${result === "ok" ? "is-ok" : "is-fail"}`} role="status">
-              <div className="result-icon">
-                <Icon name={result === "ok" ? "check" : "x"} size={34} />
-              </div>
+              {result === "ok" && <Fireworks />}
+              {result === "ok" ? (
+                <div className="ok-badge" aria-hidden="true">
+                  <svg viewBox="0 0 52 52" width="92" height="92">
+                    <circle className="ok-ring" cx="26" cy="26" r="23" />
+                    <path className="ok-tick" d="M15 27.5l7.5 7.5L37.5 18" />
+                  </svg>
+                </div>
+              ) : (
+                <div className="result-icon">
+                  <Icon name="x" size={34} />
+                </div>
+              )}
               <div className="result-title">{result === "ok" ? "כל הכבוד!" : "לא מדויק"}</div>
               {result === "ok" && mode === "game" && (
                 <div className="result-sub">
