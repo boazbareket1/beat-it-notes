@@ -195,7 +195,7 @@ input[type="range"] { accent-color: var(--mat); }
   justify-content: center; color: var(--ink-soft); font-family: var(--display); font-size: 20px;
 }
 .phys {
-  position: relative; height: 118px; border-radius: 16px; overflow: hidden; background: var(--card);
+  position: relative; min-height: 118px; border-radius: 16px; overflow: hidden; background: var(--card);
   border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center;
   box-shadow: 0 10px 18px -12px rgba(10, 30, 90, 0.6);
 }
@@ -203,7 +203,7 @@ input[type="range"] { accent-color: var(--mat); }
 .phys-img { height: 64px; max-width: 100%; width: auto; object-fit: contain; margin-top: 6px; transition: transform 0.3s; }
 .phys-img.is-up { transform: rotate(180deg); }
 .flip-btn {
-  position: absolute; bottom: 4px; left: 4px; right: 4px; height: 24px; display: flex; align-items: center; justify-content: center; gap: 4px;
+  margin: auto 4px 4px; padding-top: 0; width: calc(100% - 8px); flex: none; height: 24px; display: flex; align-items: center; justify-content: center; gap: 4px;
   font-size: 11px; font-weight: 700; border: none; border-radius: 8px; background: var(--paper-2); color: var(--ink); cursor: pointer;
 }
 .remove-btn {
@@ -304,7 +304,7 @@ input[type="range"] { accent-color: var(--mat); }
 .bin-empty { text-align: center; color: var(--ink-soft); max-width: 280px; margin: 0 auto; line-height: 1.6; }
 .bin-items { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 10px; padding-top: 6px; }
 .bin-item { position: relative; min-width: 0; transition: transform 0.15s; }
-.bin-item .phys { height: 118px; width: 100%; }
+.bin-item .phys { min-height: 118px; width: 100%; }
 .bin-item .phys-img { max-width: 86%; }
 .bin-item.is-head { transform: translateY(-6px); }
 .bin-item.is-head .phys { box-shadow: 0 0 0 4px var(--lime), 0 10px 18px -12px rgba(10, 30, 90, 0.6); }
@@ -328,7 +328,7 @@ input[type="range"] { accent-color: var(--mat); }
 /* ── card art (SVG, full game) ── */
 .card-art { display: block; height: 100%; }
 .card-art svg { height: 100%; width: auto; display: block; }
-.phys .card-art { height: 92px; margin-top: 6px; }
+.phys .card-art { height: 92px; margin: 6px 0; flex: none; }
 .target-slot .card-art { height: 92px; }
 .bank-btn .card-art { height: 60px; }
 .target-slot.is-active .card-art { filter: drop-shadow(0 0 3px var(--mat)); }
