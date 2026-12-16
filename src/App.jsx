@@ -598,11 +598,11 @@ function Play({ mode, initialLevel, initialBpm, onExit }) {
               {result === "fail" && <div className="result-sub">המקצב הנכון: {describeBar(bar)}</div>}
               <div className="result-btns">
                 {result === "fail" && mode !== "practice" && mode !== "gym" && (
-                  <button className="btn-ghost" onClick={() => { setAnswer([]); setResult(null); }}>
+                  <button className="btn-primary" onClick={() => { setAnswer([]); setResult(null); }}>
                     נסו שוב
                   </button>
                 )}
-                <button className="btn-primary" onClick={next}>
+                <button className={result === "fail" && mode === "game" ? "btn-ghost btn-skip" : "btn-primary"} onClick={next}>
                   {mode === "gym" && gym.n >= GYM_SESSION
                     ? "סיום סשן"
                     : mode === "game" && result === "ok" && wins >= WIN_BARS && level < 4

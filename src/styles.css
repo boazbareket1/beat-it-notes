@@ -273,6 +273,8 @@ input[type="range"] { accent-color: var(--mat); }
 .result-sub { font-size: 15px; color: var(--ink-soft); margin-top: 6px; direction: ltr; }
 .result-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
 .result-btns .btn-primary:only-child { grid-column: 1 / -1; }
+.result-btns:has(.btn-skip) { grid-template-columns: 3fr 1fr; align-items: center; }
+.result-btns .btn-skip { min-height: 40px; font-size: 14px; font-weight: 400; color: var(--ink-soft); border-color: rgba(26, 43, 82, 0.18); }
 .result-btns .btn-primary { min-height: 62px; font-family: var(--display); font-size: 26px; letter-spacing: 0.5px; }
 
 .btn-primary {
