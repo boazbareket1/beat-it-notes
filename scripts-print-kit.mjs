@@ -8,6 +8,8 @@ const KINDS = [
   ["eighths", "down"], ["eighths", "up"],
   ["sixteenths", "down"], ["sixteenths", "up"],
   ["triplet", "down"], ["triplet", "up"],
+  ["sixteenthsEighth", "down"], ["sixteenthsEighth", "up"],
+  ["eighthSixteenths", "down"], ["eighthSixteenths", "up"],
   ["rest", "rest"],
 ];
 const cards = [];

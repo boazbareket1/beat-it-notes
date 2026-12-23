@@ -16,13 +16,16 @@ const beam = (x1, x2, y, h = 8) =>
 const BASE = 168; // heads baseline
 const TOP = 96; // beam / stem top
 
+// beams: list of second-level rows (dy), each over all notes, or
+// { dy, from, to } over notes from..to only (for mixed 8th/16th groups).
 function beamedGroup(xs, beams) {
   let s = "";
   xs.forEach((x) => {
     s += head(x, BASE) + stem(x, TOP, BASE);
   });
-  beams.forEach((dy, i) => {
-    s += beam(xs[0], xs[xs.length - 1], TOP + dy * 12, i === 0 ? 9 : 7);
+  beams.forEach((b, i) => {
+    const { dy, from = 0, to = xs.length - 1 } = typeof b === "number" ? { dy: b } : b;
+    s += beam(xs[from], xs[to], TOP + dy * 12, i === 0 ? 9 : 7);
   });
   return s;
 }
@@ -40,6 +43,10 @@ function notes(kind) {
       return beamedGroup([56, 88, 120, 152], [0, 1]);
     case "triplet":
       return beamedGroup([62, 100, 138], [0]);
+    case "sixteenthsEighth": // two sixteenths + eighth ("אננס")
+      return beamedGroup([62, 100, 138], [0, { dy: 1, from: 0, to: 1 }]);
+    case "eighthSixteenths": // eighth + two sixteenths
+      return beamedGroup([62, 100, 138], [0, { dy: 1, from: 1, to: 2 }]);
     case "rest":
       return (
         `<polyline points="80,96 120,116 88,138 120,160 88,180" fill="none" stroke="#000" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>` +
@@ -53,15 +60,20 @@ function notes(kind) {
 // kind: quarter | eighths | sixteenths | triplet | rest
 // dir: "down" (bass, on the table) | "up" (snare, clap) | "rest"
 // Scale so each group fits the card frame (more notes = smaller).
-const SCALE = { quarter: 1.6, eighths: 1.5, sixteenths: 1.22, triplet: 1.4, rest: 1 };
+const SCALE = { quarter: 1.6, eighths: 1.5, sixteenths: 1.22, triplet: 1.4, sixteenthsEighth: 1.4, eighthSixteenths: 1.4, rest: 1 };
+
+const MIRROR = { sixteenthsEighth: "eighthSixteenths", eighthSixteenths: "sixteenthsEighth" };
 
 export function cardSvg(kind, dir = "down") {
   const turned = dir === "up" ? ' transform="rotate(180 100 140)"' : "";
   const k = SCALE[kind] ?? 1;
+  // Turning a card 180° reverses the note order. For the uneven groups we draw
+  // the partner group turned, so the "up" card still reads left to right correctly.
+  const art = dir === "up" ? (MIRROR[kind] ?? kind) : kind;
   return (
     `<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" class="card-svg">` +
     `<rect x="6" y="6" width="188" height="268" rx="18" fill="#FFFFFF" stroke="${FRAME}" stroke-width="5"/>` +
-    `<g${turned}><g transform="translate(100 140) scale(${k}) translate(-100 -140)">${notes(kind)}</g></g>` +
+    `<g${turned}><g transform="translate(100 140) scale(${k}) translate(-100 -140)">${notes(art)}</g></g>` +
     (kind === "triplet"
       ? `<text x="100" y="54" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="30" fill="#000">3</text>`
       : "") +

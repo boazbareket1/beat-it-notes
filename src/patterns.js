@@ -18,6 +18,10 @@ export const FULL_CARD = {
   sixteenths_up: { sound: "טאק×4", dir: "up", color: "#7BBFB0" },
   triplet_down: { sound: "בום×3", dir: "down", color: "#C4AD8A" },
   triplet_up: { sound: "טאק×3", dir: "up", color: "#7BBFB0" },
+  sixteenthsEighth_down: { sound: "בום ♬♪", dir: "down", color: "#C4AD8A" },
+  sixteenthsEighth_up: { sound: "טאק ♬♪", dir: "up", color: "#7BBFB0" },
+  eighthSixteenths_down: { sound: "בום ♪♬", dir: "down", color: "#C4AD8A" },
+  eighthSixteenths_up: { sound: "טאק ♪♬", dir: "up", color: "#7BBFB0" },
 };
 Object.assign(CARD, FULL_CARD);
 
@@ -30,6 +34,10 @@ export const FLIP = {
   sixteenths_up: "sixteenths_down",
   triplet_down: "triplet_up",
   triplet_up: "triplet_down",
+  sixteenthsEighth_down: "sixteenthsEighth_up",
+  sixteenthsEighth_up: "sixteenthsEighth_down",
+  eighthSixteenths_down: "eighthSixteenths_up",
+  eighthSixteenths_up: "eighthSixteenths_down",
   rest: "rest",
 };
 

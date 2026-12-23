@@ -95,17 +95,24 @@ function click(t, accent) {
   o.stop(t + 0.05);
 }
 
-// Hits per beat for each card kind: quarter 1, eighths 2, triplet 3, sixteenths 4.
-const HITS = { quarter: 1, eighths: 2, triplet: 3, sixteenths: 4 };
+// Where each hit falls inside the beat (0 = on the beat, 0.5 = halfway).
+const HITS = {
+  quarter: [0],
+  eighths: [0, 1 / 2],
+  triplet: [0, 1 / 3, 2 / 3],
+  sixteenths: [0, 1 / 4, 1 / 2, 3 / 4],
+  sixteenthsEighth: [0, 1 / 4, 1 / 2],
+  eighthSixteenths: [0, 1 / 2, 3 / 4],
+};
 
 // Plays the sound of one bar-slot, spread evenly across its beat.
 function hitSlot(type, t) {
   const [kind, dir] = type.split("_");
-  const n = HITS[kind];
-  if (!n || dir === undefined) return;
+  const offs = HITS[kind];
+  if (!offs || dir === undefined) return;
   const beat = 60 / bpm;
   const hit = dir === "down" ? boom : tak;
-  for (let i = 0; i < n; i++) hit(t + (i * beat) / n);
+  offs.forEach((o) => hit(t + o * beat));
 }
 
 export function playOnce(type) {

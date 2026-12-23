@@ -22,13 +22,13 @@ const LAB_MAX = 16;
 
 const newDeck = (level, levels, last = null) => buildDeck(level, levels, DECK_SIZE, last);
 
-const HIT_N = { quarter: 1, eighths: 2, triplet: 3, sixteenths: 4 };
+const HIT_N = { quarter: 1, eighths: 2, triplet: 3, sixteenths: 4, sixteenthsEighth: 3, eighthSixteenths: 3 };
 
 // Hebrew name of a card, e.g. "שתי שמיניות · בום".
 function cardName(t) {
   if (t === "rest") return "שתק";
   const [kind, dir] = t.split("_");
-  const names = { quarter: "רבע", eighths: "שתי שמיניות", sixteenths: "ארבע שש-עשריות", triplet: "שלשה" };
+  const names = { quarter: "רבע", eighths: "שתי שמיניות", sixteenths: "ארבע שש-עשריות", triplet: "שלשה", sixteenthsEighth: "שתי שש-עשריות ושמינית", eighthSixteenths: "שמינית ושתי שש-עשריות" };
   return `${names[kind]} · ${dir === "up" ? "טאק" : "בום"}`;
 }
 
